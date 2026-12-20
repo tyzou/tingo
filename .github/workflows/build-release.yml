@@ -84,22 +84,22 @@ jobs:
           sha256sum * > checksums.txt
           cat checksums.txt
           cat > notes.md <<'EOF'
-Tingo __TAG__ — automated build from `__SHA__` ([workflow run](https://github.com/__REPO__/actions/runs/__RUN__)).
+          Tingo __TAG__ — automated build from `__SHA__` ([workflow run](https://github.com/__REPO__/actions/runs/__RUN__)).
 
-### 中文
-- Windows 安装包：`Tingo_*_x64-setup.exe`（当前用户安装，无需管理员权限；未签名，首次运行如遇 SmartScreen 请点「更多信息 → 仍要运行」）。
-- macOS（Apple 芯片）安装包：`Tingo_*_aarch64.dmg`（ad-hoc 签名、未公证；首次打开请右键 → 打开，或到「隐私与安全性」里放行）。
-- 本次新增：第三方在线识别（硅基流动等 OpenAI 兼容接口，可选后切回本机模型）、闪退后恢复录音与已识别文字、无麦克风时只录系统声音。
-- 自动更新清单（latest.json / 签名）未生成，需要官方签名密钥与 macOS 公证；应用内检查更新仍指向原仓库。
+          ### 中文
+          - Windows 安装包：`Tingo_*_x64-setup.exe`（当前用户安装，无需管理员权限；未签名，首次运行如遇 SmartScreen 请点「更多信息 → 仍要运行」）。
+          - macOS（Apple 芯片）安装包：`Tingo_*_aarch64.dmg`（ad-hoc 签名、未公证；首次打开请右键 → 打开，或到「隐私与安全性」里放行）。
+          - 本次新增：第三方在线识别（硅基流动等 OpenAI 兼容接口，可选后切回本机模型）、闪退后恢复录音与已识别文字、无麦克风时只录系统声音。
+          - 自动更新清单（latest.json / 签名）未生成，需要官方签名密钥与 macOS 公证；应用内检查更新仍指向原仓库。
 
-### English
-- Windows installer: `Tingo_*_x64-setup.exe` (per-user, no admin needed; unsigned — if SmartScreen appears choose More info → Run anyway).
-- macOS (Apple silicon): `Tingo_*_aarch64.dmg` (ad-hoc signed, not notarized — right-click → Open on first launch).
-- Highlights: optional third-party online speech recognition (SiliconFlow or any OpenAI-compatible endpoint, switch back to local anytime), crash-safe recording + live transcript recovery, system-audio-only fallback when no microphone is present.
-- Updater manifest (latest.json / signatures) is not generated because it needs the official signing key and notarization; the in-app update check still points to the upstream repository.
+          ### English
+          - Windows installer: `Tingo_*_x64-setup.exe` (per-user, no admin needed; unsigned — if SmartScreen appears choose More info → Run anyway).
+          - macOS (Apple silicon): `Tingo_*_aarch64.dmg` (ad-hoc signed, not notarized — right-click → Open on first launch).
+          - Highlights: optional third-party online speech recognition (SiliconFlow or any OpenAI-compatible endpoint, switch back to local anytime), crash-safe recording + live transcript recovery, system-audio-only fallback when no microphone is present.
+          - Updater manifest (latest.json / signatures) is not generated because it needs the official signing key and notarization; the in-app update check still points to the upstream repository.
 
-Files were built automatically by GitHub Actions; verify SHA-256 with `checksums.txt`.
-EOF
+          Files were built automatically by GitHub Actions; verify SHA-256 with `checksums.txt`.
+          EOF
           sed -i -e "s/__TAG__/${RELEASE_TAG}/g" -e "s/__SHA__/${GITHUB_SHA}/g" -e "s/__REPO__/${GITHUB_REPOSITORY}/g" -e "s/__RUN__/${GITHUB_RUN_ID}/g" notes.md
       - name: Create or update GitHub Release
         env:
