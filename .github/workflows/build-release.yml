@@ -100,7 +100,7 @@ jobs:
 
           Files were built automatically by GitHub Actions; verify SHA-256 with `checksums.txt`.
           EOF
-          sed -i -e "s/__TAG__/${RELEASE_TAG}/g" -e "s/__SHA__/${GITHUB_SHA}/g" -e "s/__REPO__/${GITHUB_REPOSITORY}/g" -e "s/__RUN__/${GITHUB_RUN_ID}/g" notes.md
+          sed -i -e "s|__TAG__|${RELEASE_TAG}|g" -e "s|__SHA__|${GITHUB_SHA}|g" -e "s|__REPO__|${GITHUB_REPOSITORY}|g" -e "s|__RUN__|${GITHUB_RUN_ID}|g" notes.md
       - name: Create or update GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
